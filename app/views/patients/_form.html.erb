@@ -1,0 +1,62 @@
+<%= form_with(model: [@patient.regi, @patient]) do |f| %>
+  <% if @patient.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@patient.errors.count, "error") %> prohibited this patient from being saved:</h2>
+
+      <ul>
+      <% @patient.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+    <%= f.text_field :name, value: (@regi.last_name + ", " + @regi.first_name + " " + (@regi.init? ? (@regi.init + ".") : '' )), hidden: true %>
+
+
+  <div class="col-md-2">
+        <b><%= f.label :v_date, "Updated on", class:"form-label mt-1 mb-0" %></b>
+        <%= f.date_field :v_date, placeholder: "MM/DD/YYYY", class: "form-control form-control-sm form-control-sm border-primary fs-4" %>
+      </div>
+ 
+  <div class="col-md-2">
+    <b><%= f.label :referred, "Referred by", class:"form-label mt-1 mb-0" %></b>
+    <%= f.text_field :referred, class: "form-control form-control-sm border-primary fs-4" %>
+  </div> 
+  
+  <div class="col-md-4">
+        <b><%= f.label :com1, "Complaint 1", class:"form-label mt-1 mb-0" %></b>
+        <%= f.text_field :com1, class: "form-control form-control-sm border-primary fs-4" %>
+      </div>
+      <div class="col-md-4">
+        <b><%= f.label :com2, "Complaint 2", class:"form-label mt-1 mb-0" %></b>
+        <%= f.text_field :com2, class: "form-control form-control-sm border-primary fs-4" %>
+      </div>
+
+  <div class="col-md-2">
+        <b><%= f.label :pain_scale, "Pain Scale 1-10", class:"form-label mt-1 mb-0" %></b>
+        <%= f.number_field :pain_scale, in: 0..10, class: "form-control form-control-sm border-primary fs-4" %>
+      </div>
+  
+  <div class="row fs-6">
+      <div class="col-md-12 fs-4">
+        <b><%= f.label :di_list, "Major Health Issues:", class:"form-label mt-2 mb-0 fs-6" %></b><br>
+        
+        <% Patient::HEALTH.each do |h| %>
+          <%= f.check_box :di_list, { multiple: true, checked: f.object.di_list&.include?(h.to_s)}, h, nil %>
+          <%= f.label h %>
+        <% end %>
+      </div>
+    </div>
+  
+  <div class="row fs-6">
+      <div class="col-md-12">
+        <b><%= f.label :o_dis, "Other Issues", class:"form-label mt-1 mb-0" %></b>
+        <%= f.text_field :o_dis, class: "form-control form-control-sm border-primary fs-4" %>
+      </div>
+    </div>
+  
+  <div class="actions">
+    <%= f.submit %>
+  </div>
+<% end %>

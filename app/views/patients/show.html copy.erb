@@ -1,0 +1,45 @@
+<p id="notice"><%= notice %></p>
+
+<p>
+  <b>V date:</b>
+  <%= @patient.v_date %>
+</p>
+
+<p>
+  <b>Name:</b>
+  <%= @patient.name %>
+</p>
+
+<p>
+  <b>Referred:</b>
+  <%= @patient.referred %>
+</p>
+
+<p>
+  <b>Comp1:</b>
+  <%= @patient.comp1 %>
+</p>
+
+<p>
+  <b>Comp2:</b>
+  <%= @patient.comp2 %>
+</p>
+
+<p>
+  <b>Pain scale:</b>
+  <%= @patient.pain_scale %>
+</p>
+
+<p>
+  <b>Di list:</b>
+  <%= @patient.di_list %>
+</p>
+
+<p>
+  <b>O dis:</b>
+  <%= @patient.o_dis %>
+</p>
+
+
+<%= link_to 'Edit', edit_regi_patient_path(@patient.regi, @patient) %> |
+<%= link_to 'Back', regi_patients_path(@patient.regi) %>

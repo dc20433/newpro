@@ -1,0 +1,52 @@
+<h1 class="text-center">Patient Information</h1>
+  <%= render 'layouts/identifier' %>
+
+<%= link_to 'New Record', new_regi_patient_path, class: "btn btn-sm btn-outline-dark outline-double rounded-pill px-2 py-0 m-1 fw-bold" %>
+    <%# link_to 'Patient Charts', regi_charts_path, class:"btn btn-sm btn-outline-primary outline-double rounded-pill px-2 py-0 m-1 fw-bold" %>
+    <%# link_to 'Patient Files', regi_filings_path, class:"btn btn-sm btn-outline-info outline-double rounded-pill px-2 py-0 m-1 fw-bold" %>
+    <%= link_to 'Previous Page', :back, class:"btn btn-sm btn-outline-secondary outline-double rounded-pill px-2 py-0 m-1 fw-bold" %>
+    <button onclick="window.print()", class="btn btn-sm btn-outline-success outline-double rounded-pill px-2 py-0 m-1 fw-bold" >Print This Page</button>
+  
+
+
+<table>
+  <tr>
+    <th>V date</th>
+    <th>Name</th>
+    <th>Referred</th>
+    <th>Comp1</th>
+    <th>Comp2</th>
+    
+    <th>Pain scale</th>
+    
+    <th>Di list</th>
+    <th>O dis</th>
+    
+    <th></th>
+    <th></th>
+  </tr>
+
+<% @patients.each do |patient| %>
+  <tr>
+    <td><%= patient.v_date %></td>
+    <td><%= patient.name %></td>
+    
+    <td><%= patient.referred %></td>
+    <td><%= patient.comp1 %></td>
+    <td><%= patient.comp2 %></td>
+    
+    <td><%= patient.pain_scale %></td>
+    <td><%= patient.di_list.to_sentence %></td>
+    
+    <td><%= patient.o_dis %></td><td>
+    
+    <td><%= link_to 'Show', [patient.regi, patient] %></td>
+    <td><%= link_to 'Edit', edit_regi_patient_path(patient.regi, patient) %></td>
+    <td><%= link_to 'Destroy', [patient.regi, patient], method: :delete, data: { confirm: 'Are you sure?' } %></td>
+  </tr>
+<% end %>
+</table>
+
+<br />
+
+<%= link_to 'New Patient', new_regi_patient_path(params[:regi_id]) %>
